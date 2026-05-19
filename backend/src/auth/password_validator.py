@@ -1,0 +1,17 @@
+from pathlib import Path
+
+BASE_DIR = Path(__file__).parent
+
+COMMON_PASSWORDS_1 = set(
+    (BASE_DIR / "500-worst-passwords.txt").read_text(encoding="utf-8").splitlines()
+)
+COMMON_PASSWORDS_2 = set(
+    (BASE_DIR / "Pwdb_top-1000.txt").read_text(encoding="utf-8").splitlines()
+)
+
+def validate_password(password: str) -> bool:
+    """
+    True = strong password
+    False = weak password
+    """
+    return password.lower() not in COMMON_PASSWORDS_1 and password.lower() not in COMMON_PASSWORDS_2
